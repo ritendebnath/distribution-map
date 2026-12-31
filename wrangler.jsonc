@@ -1,5 +1,8 @@
 {
   "name": "distribution-map",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./site" }
+  "assets": { "directory": "./site" },
+  "routes": [
+    { "pattern": "distribution.ritendn.com", "custom_domain": true }
+  ]
 }
