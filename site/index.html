@@ -48,7 +48,7 @@ details{margin-top:14px;border-top:1px solid #d5d9ea}summary{min-height:44px;dis
 </style>
 <div class="top"><div class="in">
 <h1>How India’s legacy brands reached every shop</h1>
-<p>39 companies in 8 sectors. Explore 320 featured locations plus SBI branch pins, see how far each company reaches and find one idea you can borrow. Or tap a state to see who’s there.</p>
+<p>39 companies in 8 sectors. Explore 320 featured locations plus office maps for LIC, SBI and India Post, see how far each company reaches and find one idea you can borrow. Or tap a state to see who’s there.</p>
 <div id="sec" role="group" aria-label="Sector"></div><div id="chips" role="group" aria-label="Company"></div>
 <div class="g"><div><div class="m">
 <svg id="map" role="group" aria-label="Map of India with production sites, depots and offices"><g id="v"><g id="st"></g><g id="pins"></g></g></svg><canvas id="branches" hidden aria-hidden="true"></canvas>
@@ -63,12 +63,12 @@ details{margin-top:14px;border-top:1px solid #d5d9ea}summary{min-height:44px;dis
 </style>
 <div class="in w"><h2>What each one did differently</h2><div id="ideas"></div></div>
 <div class="d"><div class="in w"><h2>What this map can and can’t tell you</h2><ul>
-<li>Select State Bank of India for a separate layer of 22,653 branch records from the 2025 RBI dataset. Three records with uncertain coordinates were omitted. Some branches share a pin. Most other pins show production sites. Rings mark 12 Marico depots from FY20. Other pins include milk unions, LIC zonal offices, SBI local head offices and general post offices.</li>
+<li>Select State Bank of India for a separate layer of 22,653 branch records from the 2025 RBI dataset. Three records with uncertain coordinates were omitted. Some branches share a pin. LIC pins use postal areas matched to the 2026 office directory. India Post pins use the 2024 PIN directory and Bhuvan records matched by name and PIN. Records with missing or unreliable locations were excluded. Most other pins show production sites. Rings mark 12 Marico depots from FY20. Other pins include milk unions, LIC zonal offices, SBI local head offices and general post offices.</li>
 <li>Pins sit at the town, not the exact factory gate. Pins marked “Goa” or “Sikkim” sit in the middle of the state, because the source says only that.</li>
 <li>Pins that share a town are nudged apart so you can tap them. Zoom in and they move closer to the true spot.</li>
 <li>Where a source names only the place, the state was added by hand. That covers most Pepsi, Coca-Cola and Unilever factories, and some others.</li>
 <li>Shop counts are each company’s own claim, from different years. Don’t treat them as a ranking.</li>
-<li>Location lists are examples from different years. Some sites may have closed. Select a pin for its source.</li>
+<li>Location lists are examples from different years. Some sites may have closed. Sources appear in the company panel or with the pin.</li>
 <li>Lists were collected in December 2026. State borders are simplified from open district data.</li></ul><p style="margin-top:28px">Made by <a href="https://ritendn.com">@ritendn</a></p></div></div>
 <script>
 {
@@ -104,9 +104,9 @@ const B={
 "Havells":{"c":"#0277bd","f":"Fans, wires, switches","n":[["1,000+","own-brand stores"],["380+","small-town Utsav stores, FY23"],["15","plants in 8 places"]],"h":"Make a smaller shop for a smaller town","t":"Utsav is a separate store format for towns under 10,000 people, instead of a shrunken city showroom.","s":[["Havells overview","https://havells.com/havells-overview"],["FY23 report","https://bseindia.com/xml-data/corpfiling/AttachHis/d578067d-6e7a-4f33-9cdd-33f19561db03.pdf"]]},
 "Cipla":{"c":"#ad1457","f":"Medicines, since 1935","n":[["1.5 lakh+","medicine shops for its generics, FY25"],["39","plants in India, FY26"]],"h":"Run two routes for two buyers","t":"Branded drugs go through doctors. Trade generics go straight to medicine shops, with their own supply route and prices.","s":[["FY25 summary","https://indiacsr.in/cipla-fy25-performance-rs-27547-cr-revenue-28-profit-surge/"],["FY26 filing","https://nsearchives.nseindia.com/corporate/CIPLA_01062026233621_Cipla_BRSR_FY26_signed.pdf"]],"x":"7 places pinned. The full plant list isn’t collected yet."},
 "IFFCO":{"c":"#33691e","f":"A fertiliser company owned by cooperatives","n":[["36,000","member societies"],["5 crore","farmers"],["5","plants"],["57","societies when it began in 1967"]],"h":"Make your sellers your owners","t":"Village societies own IFFCO and sell its fertiliser, and they get a dividend from it. The people who distribute it don’t want to switch.","s":[["ICA presentation","https://ica.coop/sites/default/files/2026-01/iffco_manish_sanghani_wcm_webinar.pdf"],["Foundation Day report","https://www.indiancooperative.com/from-states/sanghani-patel-greet-members-on-iffcos-58th-foundation-day/"]]},
-"LIC":{"c":"#5e35b1","f":"Life insurance, not a physical product","n":[["15 lakh","agents, 2026"],["2,048","branches"],["1,584","satellite offices"],["92%","of districts covered"]],"h":"When there’s no product to stock, send people","t":"LIC still gets more than nine-tenths of its new individual premium through agents. The agent is the shop.","s":[["LIC offices","https://licindia.in/the-particulars-of-lic"],["Tribune","https://www.tribuneindia.com/news/business/lic-highlights-stronger-profitability-market-leadership-in-investor-presentation/"],["LIC office directory","https://licindia.in/documents/20121/1801817/RFP-DATABASE-Encryption-tool.pdf/14990b74-13a5-8c8e-d7c8-fecab828a209"]],"x":"All eight zonal offices are shown."},
+"LIC":{"c":"#5e35b1","f":"Life insurance, not a physical product","n":[["15 lakh","agents, 2026"],["2,048","branches"],["1,584","satellite offices"],["92%","of districts covered"]],"h":"When there’s no product to stock, send people","t":"LIC still gets more than nine-tenths of its new individual premium through agents. The agent is the shop.","s":[["LIC offices","https://licindia.in/the-particulars-of-lic"],["Tribune","https://www.tribuneindia.com/news/business/lic-highlights-stronger-profitability-market-leadership-in-investor-presentation/"],["LIC office directory","https://licindia.in/documents/20121/1801817/RFP-DATABASE-Encryption-tool.pdf/14990b74-13a5-8c8e-d7c8-fecab828a209"]],"x":"1,748 branches and 1,400 satellite offices matched to postal areas. Pins show the approximate area for each PIN code. Offices sharing a PIN appear together."},
 "State Bank of India":{"c":"#0d47a1","f":"Banking","n":[["23,265","branches, March 2026"],["64,245","ATMs"],["~80,000","customer service points"],["53 crore","customers"]],"h":"Borrow someone else’s shop","t":"Service points are run by local agents, often from a small shop. There are over three for every branch.","s":[["SBI data, March 2026","https://hellobanker.in/how-big-is-sbi-check-business-branches-employees-customers-and-all-data-as-of-2026/"],["SBI office directory","https://sbi.bank.in/en/web/customer-care/addresses-and-helpline-nos-of-grievances-redressal-cell"]],"x":"Branch pins use approximate 2025 coordinates. The March 2026 total is newer. ATMs and service points are excluded."},
-"India Post":{"c":"#b71c1c","f":"The widest network of all","n":[["1,64,999","post offices, March 2025"],["90.5%","of them rural"],["2.78 lakh","rural postal workers"],["7,339","people per post office"]],"h":"Keep the network, change what it carries","t":"Letters fell, but the post offices stayed. They now handle savings, Aadhaar, passports and even BSNL SIM cards.","s":[["Postal network","https://www.indiapost.gov.in/po-network"],["Ministry, Dec 2025","https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206480"],["Postal manual","https://www.indiapost.gov.in/VAS/DOP_RTI/PostalManual_Vol_II.pdf"]],"x":"Three general post offices are shown as examples."},
+"India Post":{"c":"#b71c1c","f":"The widest network of all","n":[["1,64,999","post offices, March 2025"],["90.5%","of them rural"],["2.78 lakh","rural postal workers"],["7,339","people per post office"]],"h":"Keep the network, change what it carries","t":"Letters fell, but the post offices stayed. They now handle savings, Aadhaar, passports and even BSNL SIM cards.","s":[["Postal network","https://www.indiapost.gov.in/po-network"],["Ministry, Dec 2025","https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206480"],["Postal manual","https://www.indiapost.gov.in/VAS/DOP_RTI/PostalManual_Vol_II.pdf"]],"x":"This map uses a 2024 directory with approximate coordinates. It covers part of the March 2025 total. Some offices share coordinates."},
 "Nandini":{"c":"#0076af","f":"Karnataka Milk Federation","n":[["1,306","dairy societies in Mandya"],["10.29 lakh","litres collected daily in Mandya"]],"h":"Give each district a collection team","t":"Mandya formed its own union after splitting from Mysore and Tumkur. Village societies pool milk for the district union, while shoppers across Karnataka recognise the same Nandini label.","s":[["Mandya union","https://www.kmfnandini.coop/en/milk-union/5"],["Mysuru union","https://www.kmfnandini.coop/en/milk-union/3"],["Bengaluru union","https://www.kmfnandini.coop/en/milk-union/1"]],"x":"Pins mark three district unions in Karnataka."},
 "Nerolac":{"c":"#c02338","f":"Kansai Nerolac Paints","n":[["6","plants in FY21"],["6","states in that footprint"]],"h":"Set up near the factory that buys from you","t":"Car makers need a steady supply of paint. Nerolac built plants near industrial customers and used depots to keep stock within reach of other markets.","s":[["FY21 plant map","https://www.nerolac.com/sites/default/files/uploads/Financial-Results/2020-2021/kansai-nerolac-paints-limited-annual-report-2021.pdf"]],"x":"This shows the FY21 network."},
 "Shree Cement":{"c":"#935023","f":"Bangur Cement","n":[["9","selected plant sites"],["8","states represented"]],"h":"Look at the nearest rail stop","t":"The Maharashtra plant sits near Patas railway station. When a product weighs as much as cement, check the cost of getting a tonne from the railway siding to the dealer before choosing a site.","s":[["Plant directory","https://www.shreecement.com/contact-us"]]},
@@ -136,34 +136,56 @@ const col=b=>cur||sc?B[b].c:Z[zo[b]][0];
 const SBI='State Bank of India',source='https://huggingface.co/datasets/therajasekhar/india-public-banking';
 const layer=$('branches'),ctx=layer.getContext('2d');
 let bank=[],matches=[],chosen=null,loading=false,frame=0,nearby=[],position=0;
+const networks={
+ [SBI]:{unit:'branch',plural:'branches',label:'2025',search:'Branch, district or IFSC',links:[['RBI branch data via India Civic Data',source]]},
+ LIC:{file:'lic',unit:'office',plural:'offices',label:'2026 directory',search:'Office, district, code or PIN',links:[['LIC office address list','https://licindia.in/documents/20121/1680661/Annexure-XIV%2BLIC%2BAddress%2BLocation%2Bof%2BZO%2BDO%2BBO%2BSO.pdf/627b3851-854c-d6af-e0ca-c574ca345c9b?t=1772534258986']]},
+ 'India Post':{file:'post',unit:'post office',plural:'post offices',label:'2024 directory',search:'Post office, district or PIN',links:[]}
+};
+const postalSources=[['PIN directory','https://github.com/dropdevrahul/pincodes-india/blob/main/pincode.csv'],['Bhuvan postal data','https://github.com/ramSeraph/indian_facilities/releases/tag/post-offices']];
+for(const b of ['LIC','India Post'])networks[b].links.push(...postalSources);
+const cache={};
+async function readLayer(file){
+ if(!file)return $('bankdata').textContent;
+ const embedded=$(file+'data');if(embedded)return embedded.textContent;
+ return new Promise((resolve,reject)=>{
+ const script=document.createElement('script');script.src=file+'.js';
+ script.onload=()=>{resolve(script.payload);script.remove()};
+ script.onerror=()=>{script.remove();reject(Error(file))};document.head.append(script)
+ })
+}
 async function loadBranches(){
- if(loading||bank.length)return;
- loading=true;
+ const target=cur,config=networks[cur];
+ loading=true;bank=[];
  try{
- const bytes=Uint8Array.from(atob($('bankdata').textContent),c=>c.charCodeAt(0));
+ cache[target]??=(async()=>{
+ const bytes=Uint8Array.from(atob(await readLayer(config.file)),c=>c.charCodeAt(0));
  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
- bank=(await new Response(stream).json()).map(([name,district,state,code,x,y],id)=>({name,district,state,code,x,y,id,key:[name,district,code].join(' ').toUpperCase()}));
- if(cur===SBI)filterBank();
- }catch(e){if(cur===SBI)$('count').textContent='Branch pins could not load. Try a current browser or open the dataset below.'}
- finally{loading=false}
+ return (await new Response(stream).json()).map(([name,district,state,code,x,y,office,kind],id)=>({name,district,state,code,x,y,office,kind,id,key:[name,district,code,office].join(' ').toUpperCase()}));
+ })();
+ const entries=await cache[target];
+ if(cur!==target)return;
+ bank=entries;filterBank()
+ }catch(e){delete cache[target];if(cur===target)$('count').textContent='Unable to load pins. Select this company again to retry.'}
+ finally{if(cur===target)loading=false}
 }
 function setupBank(){
  $('region').innerHTML='<option value="">All states and UTs</option>'+Object.keys(D.S).sort().map(s=>'<option>'+E(s)+'</option>').join('');
  $('region').onchange=filterBank;
  $('findBank').oninput=filterBank;
- $('resetBank').onclick=()=>{$('findBank').value=$('region').value='';filterBank()};
- if(bank.length)filterBank();else loadBranches();
+ $('resetBank').onclick=()=>{if($('officeKind'))$('officeKind').value='';$('findBank').value=$('region').value='';filterBank()};
+ if($('officeKind'))$('officeKind').onchange=filterBank;
+ loadBranches();
 }
 function centerBank(x,y,level){
  k=Math.max(1,Math.min(1600,level));tx=W/2-x*k;ty=H/2-y*k;view()
 }
 function filterBank(){
- const region=$('region').value,q=$('findBank').value.trim().toUpperCase();
- matches=bank.filter(b=>(!region||region===b.state)&&b.key.includes(q));
+ if(!bank.length)return;const type=$('officeKind')?.value,config=networks[cur];const region=$('region').value,q=$('findBank').value.trim().toUpperCase();
+ matches=bank.filter(b=>(!type||b.kind===type)&&(!region||region===b.state)&&b.key.includes(q));
  chosen=null;tip();const n=matches.length;
- $('count').textContent=n.toLocaleString('en-IN')+(n===1?' mapped branch':' mapped branches')+' · 2025';
+ $('count').textContent=n.toLocaleString('en-IN')+' mapped '+(n===1?config.unit:config.plural)+' · '+config.label;
  const list=$('bankList');list.hidden=!(region||q)||!n;
- list.innerHTML=list.hidden?'':matches.slice(0,40).map(b=>'<li><button data-branch="'+b.id+'"><strong>'+E(b.name)+'</strong> · '+E(b.district)+' '+E(b.code)+'</button></li>').join('')+(n>40?'<li>Showing the first 40. Refine your search for more.</li>':'');
+ list.innerHTML=list.hidden?'':matches.slice(0,40).map(b=>'<li><button data-branch="'+b.id+'"><strong>'+E(b.name)+(b.office?' · '+E(b.office):'')+'</strong> · '+E(b.district)+' '+E(b.code)+'</button></li>').join('')+(n>40?'<li>Showing the first 40. Refine your search for more.</li>':'');
  list.scrollTop=0;
  list.onclick=e=>{const btn=e.target.closest('[data-branch]');if(btn){selectBank([bank[+btn.dataset.branch]]);svg.scrollIntoView({block:'nearest'})}};
  let x1=W,y1=H,x2=0,y2=0;
@@ -172,19 +194,24 @@ function filterBank(){
  else centerBank(W/2,H/2,1);
 }
 function drawBank(){
- frame=0;if(cur!==SBI)return;
+ frame=0;if(!networks[cur])return;
  const w=svg.clientWidth,h=svg.clientHeight;if(!w||!h)return;
  const ratio=Math.min(2,devicePixelRatio||1),s=Math.min(w/W,h/H);
  if(layer.width!==Math.round(w*ratio)||layer.height!==Math.round(h*ratio)){
  layer.width=Math.round(w*ratio);layer.height=Math.round(h*ratio);layer.style.width=w+'px';layer.style.height=h+'px'}
  ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,w,h);
- const r=Math.min(6,Math.max(w<460?1:1.35,Math.sqrt(k)*.94)),dx=(w-W*s)/2+tx*s,dy=(h-H*s)/2+ty*s;
+ const dense=cur==='India Post'&&k<6,r=dense?Math.max(1,Math.sqrt(k)*.8):Math.min(6,Math.max(w<460?1:1.35,Math.sqrt(k)*.94)),dx=(w-W*s)/2+tx*s,dy=(h-H*s)/2+ty*s;
  function dot(b,rad,color,stroke){
  const x=b.x*k*s+dx,y=b.y*k*s+dy;if(x<-10||x>w+10||y<-10||y>h+10)return;
  ctx.beginPath();ctx.arc(x,y,rad,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
  if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=b===chosen?3:1.2;ctx.stroke()}
  }
- for(const b of matches)dot(b,r,k<5?'rgba(13,71,161,.66)':'#0d47a1',r>3?'white':null);
+ const color=B[cur].c;
+ if(dense){
+ ctx.fillStyle=color;ctx.globalAlpha=k<2?.42:.64;
+ for(const b of matches){const x=b.x*k*s+dx,y=b.y*k*s+dy;if(x>=0&&x<=w&&y>=0&&y<=h)ctx.fillRect(x-r/2,y-r/2,r*1.35,r*1.35)}
+ ctx.globalAlpha=1
+ }else for(const b of matches)dot(b,r,k<5?color+'aa':color,r>3?'white':null);
  if(chosen)dot(chosen,8,'#0a0f2c','#ffd400')
 }
 function selectBank(group,index=0){
@@ -200,7 +227,7 @@ function bankTap(x,y){
 }
 function bankTip(){
  const b=chosen,t=$('tip');t.hidden=!b;if(!b)return;
- t.innerHTML='<b>'+E(b.name)+'</b>'+E(b.district)+', '+E(b.state)+(b.code?'<br>IFSC '+E(b.code):'')+' · 2025'+
+ t.innerHTML='<b>'+E(b.name)+'</b>'+E(b.district)+', '+E(b.state)+(b.kind?'<br>'+E(b.kind)+' office · '+E(b.office):'')+(b.code?'<br>'+(cur===SBI?'IFSC ':cur==='LIC'?'Approx. PIN area ':'PIN ')+E(b.code):'')+' · '+networks[cur].label+
  (nearby.length>1?'<button id="nextBank">Next nearby ('+(position+1)+' of '+nearby.length+')</button>':'')+'<button id="closeBank">Close</button>';
  $('closeBank').onclick=()=>selectBank([]);
  if($('nextBank'))$('nextBank').onclick=()=>selectBank(nearby,(position+1)%nearby.length)
@@ -208,14 +235,14 @@ function bankTip(){
 
 const shown=()=>P.filter(p=>(cur?p.b===cur:!sc||zo[p.b]===sc)&&!(cur==='Pepsi'&&+$('y').value<Y.length-1));
 function pins(){
- layer.hidden=cur!==SBI;
- if(cur===SBI){$('pins').innerHTML='';drawBank();return}
+ layer.hidden=!networks[cur];
+ if(networks[cur]){$('pins').innerHTML='';drawBank();return}
  const px=W/(svg.clientWidth||W),r0=(svg.clientWidth<480?5.5:7)*(cur||sc?1:.68)*px/k,a=shown().map(p=>({p,x:p.x,y:p.y0,r:p.o==='Third party'?r0*.72:r0}));
  let maxShift=0;a.sort((a,b)=>a.p.x-b.p.x);for(let t=0;t<60;t++){let shift=0;for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){const A=a[i],C=a[j],m=(A.r+C.r)*.92;if(C.p.x-A.p.x>2*r0+2*maxShift)break;let dx=C.x-A.x,dy=C.y-A.y,d=Math.hypot(dx,dy);if(d>=m)continue;if(d<1e-4){dx=Math.cos(j*2.4);dy=Math.sin(j*2.4);d=1}const q=(m-Math.min(d,m))/2||m/4;A.x-=dx/d*q;A.y-=dy/d*q;C.x+=dx/d*q;C.y+=dy/d*q;shift=Math.max(shift,q);maxShift=Math.max(maxShift,Math.abs(A.x-A.p.x),Math.abs(C.x-C.p.x))}if(shift<.01)break}
  $('pins').innerHTML=a.sort((m,n)=>(m.p.i===sel)-(n.p.i===sel)).map(({p,x,y,r})=>`<circle data-i="${p.i}" class="${p.i===sel?'on':''}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${p.i===sel?r*1.5:r}" fill="${p.o==='Depot'?'#fff':col(p.b)}"${p.o==='Depot'&&p.i!==sel?` style="stroke:${col(p.b)}"`:''} stroke-width="${(p.i===sel||p.o==='Depot'?2.6:1.2)*px/k}"><title>${E(p.b+', '+p.l)}</title></circle>`).join('')}
-function view(){if(cur===SBI&&!frame)frame=requestAnimationFrame(drawBank);tx=Math.min(0,Math.max(W-W*k,tx));ty=Math.min(0,Math.max(H-H*k,ty));$('v').setAttribute('transform',`translate(${tx} ${ty}) scale(${k})`);svg.style.touchAction=k>1?'none':'pan-y'}
-function zoom(n,cx=W/2,cy=H/2){n=Math.min(cur===SBI?1600:12,Math.max(1,n));tx=cx-(cx-tx)*n/k;ty=cy-(cy-ty)*n/k;k=n;view();pins()}
-function tip(){if(cur===SBI)return bankTip();const p=P[sel];$('tip').hidden=!p;if(p)$('tip').innerHTML=`<b>${E(p.l)}</b>${E(p.b)}, ${E(p.s)}${p.y?`<br>Started ${p.y}`:''}${p.o!=='Own'?`<br>${E(p.o)}`:''}${p.n?`<br>${E(p.n)}`:''}<br><a href="${E(p.u)}">Source</a>${stt?'':`<button data-st="${E(p.s)}">See everyone in ${E(p.s)}</button>`}`}
+function view(){if(networks[cur]&&!frame)frame=requestAnimationFrame(drawBank);tx=Math.min(0,Math.max(W-W*k,tx));ty=Math.min(0,Math.max(H-H*k,ty));$('v').setAttribute('transform',`translate(${tx} ${ty}) scale(${k})`);svg.style.touchAction=k>1?'none':'pan-y'}
+function zoom(n,cx=W/2,cy=H/2){n=Math.min(networks[cur]?1600:12,Math.max(1,n));tx=cx-(cx-tx)*n/k;ty=cy-(cy-ty)*n/k;k=n;view();pins()}
+function tip(){if(networks[cur])return bankTip();const p=P[sel];$('tip').hidden=!p;if(p)$('tip').innerHTML=`<b>${E(p.l)}</b>${E(p.b)}, ${E(p.s)}${p.y?`<br>Started ${p.y}`:''}${p.o!=='Own'?`<br>${E(p.o)}`:''}${p.n?`<br>${E(p.n)}`:''}<br><a href="${E(p.u)}">Source</a>${stt?'':`<button data-st="${E(p.s)}">See everyone in ${E(p.s)}</button>`}`}
 function shade(){const i=+$('y').value,on=cur==='Pepsi'?Y.slice(0,i+1).flatMap(y=>y[1]):cur==='Coca-Cola'?CF:cur==='Amul'?['Gujarat']:[],pt=cur==='Coca-Cola'?CP:[];
  $('st').querySelectorAll('path').forEach(e=>e.setAttribute('class',e.dataset.s===stt?'f':on.includes(e.dataset.s)?'f':pt.includes(e.dataset.s)?'p':''));
  $('yo').textContent=Y[i][0];$('yt').textContent=Y[i][2]}
@@ -227,10 +254,10 @@ function panel(){const v=B[cur];
  if(!v){const r=Object.entries(B).filter(b=>b[1].r).sort((a,b)=>b[1].r-a[1].r);
   $('panel').innerHTML=`<h2>Shops each says it reaches</h2><p class="s">In lakh, for companies that sell through ordinary shops. Years and methods differ, so read this as scale, not rank.</p><div style="margin-top:12px">${r.map(([b,v])=>`<button class="b" data-b="${E(b)}" style="--k:${v.c}"><div><span>${E(b)}</span><span>${v.r}</span></div><u style="width:${Math.max(1.5,v.r/90*100)}%"></u></button>`).join('')}</div>`;return}
  const f=P.filter(p=>p.b===cur).sort((a,b)=>a.s.localeCompare(b.s));
- $('panel').innerHTML=`<h2>${E(cur)}</h2><p class="s">${E(v.f)}</p><div class="n">${v.n.map(([a,b])=>`<div><b>${E(a)}</b><span>${E(b)}</span></div>`).join('')}</div>${cur===SBI?`<section id="bankTools"><header><strong id="count" aria-live="polite">Loading branches…</strong><button id="resetBank">Reset</button></header><select id="region" aria-label="Filter branches by state"></select><input type="search" id="findBank" aria-label="Search SBI branches" placeholder="Branch, district or IFSC"><ul id="bankList" hidden></ul><p class="s">Tap a dot to zoom in and see the branch. Darker areas have more branches.</p></section>`:''}<div class="l"><h3>${E(v.h)}</h3><p>${E(v.t)}</p></div>${v.x?`<p class="s" style="margin-top:12px">${E(v.x)}</p>`:''}${cur===SBI?`<p class="s"><a href="${source}">RBI branch data via India Civic Data</a></p>`:f.length?`<details><summary>${f.length} mapped location${f.length===1?"":"s"}</summary><ul>${f.map(p=>`<li><button data-i="${p.i}">${E(p.l)}, ${E(p.s)}</button></li>`).join('')}</ul></details>`:''}<p class="s" style="margin-top:12px">Main sources: ${v.s.map(([a,u])=>`<a href="${E(u)}">${E(a)}</a>`).join(', ')}</p>`;if(cur===SBI)setupBank()}
+ $('panel').innerHTML=`<h2>${E(cur)}</h2><p class="s">${E(v.f)}</p><div class="n">${v.n.map(([a,b])=>`<div><b>${E(a)}</b><span>${E(b)}</span></div>`).join('')}</div>${networks[cur]?`<section id="bankTools"><header><strong id="count" aria-live="polite">Loading pins…</strong><button id="resetBank">Reset</button></header><select id="region" aria-label="Filter branches by state"></select>${cur==='LIC'?'<select id="officeKind" aria-label="Office type"><option value="">Branches and satellite offices</option><option value="Branch">Branches only</option><option value="Satellite">Satellite offices only</option></select>':''}<input type="search" id="findBank" aria-label="Search ${E(cur)}" placeholder="${networks[cur].search}"><ul id="bankList" hidden></ul><p class="s">Tap a dot to zoom in and see the ${networks[cur].unit}. Darker areas have more ${networks[cur].plural}.</p></section>`:''}<div class="l"><h3>${E(v.h)}</h3><p>${E(v.t)}</p></div>${v.x?`<p class="s" style="margin-top:12px">${E(v.x)}</p>`:''}${networks[cur]?`<p class="s">${networks[cur].links.map(([a,u])=>`<a href="${E(u)}">${E(a)}</a>`).join(' · ')}</p>`:f.length?`<details><summary>${f.length} mapped location${f.length===1?"":"s"}</summary><ul>${f.map(p=>`<li><button data-i="${p.i}">${E(p.l)}, ${E(p.s)}</button></li>`).join('')}</ul></details>`:''}<p class="s" style="margin-top:12px">Main sources: ${v.s.map(([a,u])=>`<a href="${E(u)}">${E(a)}</a>`).join(', ')}</p>`;if(networks[cur])setupBank()}
 function go2(){cur='';sc='';const s=stt;pick('');stt=s;shade();panel();$('panel').scrollIntoView({block:'nearest'})}
 function go(z){sc=z;pick('')}
-function pick(b){chosen=null;matches=[];cur=b;stt='';if(b)sc=zo[b];sel=-1;
+function pick(b){chosen=null;nearby=[];matches=[];bank=[];cur=b;stt='';if(b)sc=zo[b];sel=-1;
  $('chips').innerHTML=(sc?Z[sc][1]:[]).map(b=>`<button data-b="${E(b)}"><i style="background:${B[b].c}"></i>${E(b)}</button>`).join('');$('sec').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.z===sc));k=1;tx=ty=0;$('y').value=Y.length-1;document.documentElement.style.setProperty('--c',b?B[b].c:sc?Z[sc][0]:'#0026f5');$('yr').hidden=b!=='Pepsi';
  $('chips').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.b===b));view();shade();panel();pins();tip()}
 function focusPin(i){sel=i;if(cur==='Pepsi'){$('y').value=Y.length-1;shade()}const p=P[i];k=Math.max(k,4);tx=W/2-p.x*k;ty=H/2-p.y0*k;view();pins();tip();svg.scrollIntoView({block:'nearest'})}
@@ -244,7 +271,7 @@ svg.addEventListener('pointerdown',e=>{if(!T.size)moved=0;T.set(e.pointerId,at(e
 addEventListener('pointermove',e=>{const o=T.get(e.pointerId);if(!o)return;const n=at(e);T.set(e.pointerId,n);moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);
  if(T.size===2){const[a,b]=[...T.values()],g=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap)zoom(k*g/gap,(a[0]+b[0])/2,(a[1]+b[1])/2);gap=g}else if(k>1){tx+=n[0]-o[0];ty+=n[1]-o[1];view()}});
 for(const t of['pointerup','pointercancel'])addEventListener(t,e=>{T.delete(e.pointerId);gap=0});
-svg.addEventListener('click',e=>{if(moved>8)return;const[x,y]=at(e);if(cur===SBI)return bankTap((x-tx)/k,(y-ty)/k);const mx=(x-tx)/k,my=(y-ty)/k,lim=(cur||sc?20:11)*W/svg.clientWidth/k;let best=null,bd=lim;for(const c of $('pins').children){const d=Math.hypot(c.cx.baseVal.value-mx,c.cy.baseVal.value-my);if(d<bd){bd=d;best=c}}sel=best?+best.dataset.i:-1;const s=!best&&e.target.dataset?.s;if(!best){const w=s&&s!==stt?s:'';if(w||stt){stt=w;shade();panel()}}pins();tip()});
+svg.addEventListener('click',e=>{if(moved>8)return;const[x,y]=at(e);if(networks[cur])return bankTap((x-tx)/k,(y-ty)/k);const mx=(x-tx)/k,my=(y-ty)/k,lim=(cur||sc?20:11)*W/svg.clientWidth/k;let best=null,bd=lim;for(const c of $('pins').children){const d=Math.hypot(c.cx.baseVal.value-mx,c.cy.baseVal.value-my);if(d<bd){bd=d;best=c}}sel=best?+best.dataset.i:-1;const s=!best&&e.target.dataset?.s;if(!best){const w=s&&s!==stt?s:'';if(w||stt){stt=w;shade();panel()}}pins();tip()});
 svg.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(k*Math.exp(-e.deltaY*.01),...at(e))},{passive:false});
 const ro=new ResizeObserver(()=>pins());ro.observe(svg);go('');
 }
