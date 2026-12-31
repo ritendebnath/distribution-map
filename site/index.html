@@ -420,7 +420,7 @@ function go(z){sc=z;pick('')}
 for(const [b,c] of Object.entries(sales))$('outlets').add(new Option(b+' · '+c.num.toLocaleString('en-IN'),b));
 $('outlets').onchange=()=>{const b=$('outlets').value;if(!b)return go('');pick(b);$('map').scrollIntoView({block:'nearest'})};
 function pick(b,supply=false){
- if(location.hash.startsWith('#sales-')&&(!b||slug(b).slice(6)!==location.hash.slice(7)||supply))history.replaceState(null,'',location.pathname+location.search);
+ if((cur||b)&&location.hash.startsWith('#sales-')&&(!b||slug(b).slice(6)!==location.hash.slice(7)||supply))history.replaceState(null,'',location.pathname+location.search);
  if(sales[b]){if(supply)delete networks[b];else networks[b]=sales[b]}
  $('outlets').value=sales[b]?b:'';sites=null;chosen=null;nearby=[];matches=[];bank=[];cur=b;stt='';if(b)sc=zo[b];sel=-1;
  $('chips').innerHTML=(sc?Z[sc][1]:[]).map(b=>`<button data-b="${E(b)}"><i style="background:${B[b].c}"></i>${E(b)}</button>`).join('');$('sec').querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e.dataset.z===sc));k=1;tx=ty=0;$('y').value=Y.length-1;document.documentElement.style.setProperty('--c',b?B[b].c:sc?Z[sc][0]:'#0026f5');$('yr').hidden=b!=='Pepsi'||!!networks[b];
