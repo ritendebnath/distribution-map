@@ -6,6 +6,6 @@ function filter(){
  for(const row of rows.sort((a,b)=>sign*(value(a,col).localeCompare(value(b,col))||value(a,0).localeCompare(value(b,0))))){
  row.hidden=!!(($('sector').value&&value(row,1)!==$('sector').value)||($('problem').value&&value(row,2)!==$('problem').value)||!value(row,0).toLowerCase().includes($('company').value.trim().toLowerCase()));
  if(!row.hidden)n++;body.append(row)}
- $('count').textContent=n?n+(n===1?' company':' companies'):'No matches. Clear the company name or widen the filters.'
+ $('count').textContent=n?n+(n===1?' study':' studies'):'No matches. Clear the study name or widen the filters.'
 }
 document.addEventListener('input',filter);filter()
